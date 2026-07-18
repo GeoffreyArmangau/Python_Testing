@@ -10,7 +10,7 @@ def clubs():
 
 @pytest.fixture
 def competitions():
-    return load_competitions()
+    return [{'name': 'Spring Festival', 'date': '2030-01-01 10:00:00', 'numberOfPlaces': '22'}]
 
 
 class TestPurchasePlaces:

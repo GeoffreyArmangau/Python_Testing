@@ -1,4 +1,5 @@
 from flask import Flask,render_template,request,redirect,flash,url_for
+from datetime import datetime
 from utils import load_clubs, load_competitions
 
 
@@ -38,6 +39,10 @@ def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     placesRequired = int(request.form['places'])
+    competition_date = datetime.strptime(competition['date'], '%Y-%m-%d %H:%M:%S')
+    if competition_date < datetime.now():
+        flash('You cannot book a past competition')
+        return render_template('welcome.html', club=club, competitions=competitions)
     if placesRequired > 12:
         flash('You cannot book more than 12 places')
         return render_template('welcome.html', club=club, competitions=competitions)
