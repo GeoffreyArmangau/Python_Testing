@@ -6,6 +6,8 @@
 </head>
 <body>
     <h1>Welcome to the GUDLFT Registration Portal!</h1>
+    <a href="{{ url_for('points') }}">View Points Board</a><br>
+    please enter your secretary email to continue:
     {% with messages = get_flashed_messages() %}
     {% if messages %}
         <ul>
